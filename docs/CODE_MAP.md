@@ -34,8 +34,8 @@ Describes each word with simple clues.
 | [`shape()`](../src/namefinder/features.py#L9) | Turns a word into a pattern such as Xx or dx | Names are often recognised by their capitals | `describe` |
 | [`describe()`](../src/namefinder/features.py#L15) | Lists the clues for one word: itself, its neighbours, its start and end | This is all that the model sees | `Features.fit`, `Features.transform` |
 | [`class Features`](../src/namefinder/features.py#L31) | Gives every clue a column number | Training and test words must use the same columns | `main` in evaluate.py |
-| [`.fit()`](../src/namefinder/features.py#L32) | Keeps the clues seen at least twice | Clues seen only once teach nothing |  |
-| [`.transform()`](../src/namefinder/features.py#L38) | Turns a sentence into a sparse table | Each word has only about 15 clues out of 51,887 |  |
+| [`.fit()`](../src/namefinder/features.py#L32) | Keeps the clues seen at least twice | Clues seen only once teach nothing | any code that has one |
+| [`.transform()`](../src/namefinder/features.py#L38) | Turns a sentence into a sparse table | Each word has only about 15 clues out of 51,887 | any code that has one |
 
 ## crf.py
 
@@ -49,9 +49,9 @@ The conditional random field, with every gradient written out.
 | [`loss_and_gradients()`](../src/namefinder/crf.py#L38) | Measures how wrong the model is and how to improve it | Expected counts minus true counts, for every score | `CRF.step` |
 | [`best_path()`](../src/namefinder/crf.py#L55) | Finds the single best row of labels (Viterbi) | Used after training, to make predictions | `CRF.predict` |
 | [`class CRF`](../src/namefinder/crf.py#L70) | Holds the scores and learns them | Can run with or without links between labels | `train` in evaluate.py |
-| [`.__init__()`](../src/namefinder/crf.py#L73) | Sets all scores to zero | links=False gives the version without the blue lines |  |
-| [`.step()`](../src/namefinder/crf.py#L81) | Learns from one group of sentences | One small improvement, repeated thousands of times |  |
-| [`.predict()`](../src/namefinder/crf.py#L96) | Labels a group of sentences | Uses best_path |  |
+| [`.__init__()`](../src/namefinder/crf.py#L73) | Sets all scores to zero | links=False gives the version without the blue lines | runs when you create one |
+| [`.step()`](../src/namefinder/crf.py#L81) | Learns from one group of sentences | One small improvement, repeated thousands of times | any code that has one |
+| [`.predict()`](../src/namefinder/crf.py#L96) | Labels a group of sentences | Uses best_path | any code that has one |
 
 ## evaluate.py
 
