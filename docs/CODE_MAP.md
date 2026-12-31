@@ -35,7 +35,7 @@ Describes each word with simple clues.
 | [`describe()`](../src/namefinder/features.py#L15) | Lists the clues for one word: itself, its neighbours, its start and end | This is all that the model sees | `Features.fit`, `Features.transform` |
 | [`class Features`](../src/namefinder/features.py#L31) | Gives every clue a column number | Training and test words must use the same columns | `main` in evaluate.py |
 | [`.fit()`](../src/namefinder/features.py#L32) | Keeps the clues seen at least twice | Clues seen only once teach nothing | any code that has one |
-| [`.transform()`](../src/namefinder/features.py#L38) | Turns a sentence into a sparse table | Each word has only about 15 clues out of 51,887 | any code that has one |
+| [`.transform()`](../src/namefinder/features.py#L38) | Turns a sentence into a sparse table, with one row for each word | Each word has at most 14 clues out of 51,887, so only those are stored | any code that has one |
 
 ## crf.py
 
