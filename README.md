@@ -92,6 +92,12 @@ The Viterbi algorithm does this. I explain it with a picture in [name-that-word-
 
 So the true score is probably a little better than 0.71. How much better, I cannot say without checking the labels by hand. The key also has some odd habits: songs and films are organisations, and butterflies are places.
 
+## Code map
+
+![Every file and function](docs/code-map.png)
+
+Each box is a file. Orange boxes are the ones you run, and arrows show which file uses which. **[Read the full guide](docs/CODE_MAP.md)** for what each of the 25 functions, classes and methods does, why it is there, and what uses it.
+
 ## Run it
 
 ```bash
