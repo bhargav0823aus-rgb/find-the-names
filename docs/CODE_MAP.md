@@ -33,8 +33,8 @@ Describes each word with simple clues.
 | [`shape()`](../src/namefinder/features.py#L9) | Turns a word into a pattern such as Xx or dx | Names are often recognised by their capitals | `describe` |
 | [`describe()`](../src/namefinder/features.py#L15) | Lists the clues for one word: itself, its neighbours, its start and end | This is all that the model sees | `Features.fit`, `Features.transform` |
 | [`class Features`](../src/namefinder/features.py#L31) | Gives every clue a column number | Training and test words must use the same columns | `main` in evaluate.py |
-| [`.fit()`](../src/namefinder/features.py#L32) | Keeps the clues seen at least twice | Clues seen only once teach nothing | any code that has one |
-| [`.transform()`](../src/namefinder/features.py#L38) | Turns a sentence into a sparse table, with one row for each word | Each word has at most 14 clues out of 51,887, so only those are stored | any code that has one |
+| [`.fit()`](../src/namefinder/features.py#L32) | Keeps the clues seen at least twice | Clues seen only once teach nothing | `main` in evaluate.py |
+| [`.transform()`](../src/namefinder/features.py#L38) | Turns a sentence into a sparse table, with one row for each word | Each word has at most 14 clues out of 51,887, so only those are stored | `main` in evaluate.py |
 
 ## crf.py
 
@@ -49,8 +49,8 @@ The conditional random field, with every gradient written out.
 | [`best_path()`](../src/namefinder/crf.py#L55) | Finds the single best row of labels (Viterbi) | Used after training, to make predictions | `CRF.predict` |
 | [`class CRF`](../src/namefinder/crf.py#L70) | Holds the scores and learns them | Can run with or without links between labels | `train` in evaluate.py |
 | [`.__init__()`](../src/namefinder/crf.py#L73) | Sets the scores for words, links, starts and ends to zero | links=False gives the version without the blue lines | runs when you create one |
-| [`.step()`](../src/namefinder/crf.py#L81) | Learns from one group of sentences | One small improvement, repeated thousands of times | any code that has one |
-| [`.predict()`](../src/namefinder/crf.py#L96) | Scores every label for every word, then finds the best row for each sentence | Used for checking during training and for the final test | any code that has one |
+| [`.step()`](../src/namefinder/crf.py#L81) | Learns from one group of sentences | One small improvement, repeated thousands of times | `train` in evaluate.py |
+| [`.predict()`](../src/namefinder/crf.py#L96) | Scores every label for every word, then finds the best row for each sentence | Used for checking during training and for the final test | `predict` in evaluate.py |
 
 ## evaluate.py
 
