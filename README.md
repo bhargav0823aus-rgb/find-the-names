@@ -1,0 +1,114 @@
+# Find the Names
+
+Given *Nelson Mandela visited New York*, which words are names, where does each name start and end, and is it a person, a place or an organisation?
+
+This project answers that with a **conditional random field** (CRF), written from scratch in NumPy. The learning step is worked out by hand and checked against small numerical nudges.
+
+## The idea
+
+Each word gets a label. **B** marks the first word of a name, **I** marks a word that continues it, and **O** means "not a name":
+
+![Words, labels and the links between them](images/crf.png)
+
+The obvious method is to look at each word and pick its best label. But labels are not independent. *I-PER* (continuing a person's name) makes no sense straight after *O*, because there is no name to continue.
+
+A CRF adds the blue lines: a score for each label **given the one before it**. Then it picks the best row of labels as a whole.
+
+## What a difference the links make
+
+I trained the same model twice, with the same clues and the same data. The only change was switching the links on.
+
+![Results](results/scores.png)
+
+| Method | Precision | Recall | F1 | Impossible labels |
+|---|---|---|---|---|
+| Call every capitalised word a place | 0.12 | 0.19 | 0.15 | |
+| One word at a time | 0.43 | 0.59 | 0.50 | 5,062 |
+| **CRF** | **0.71** | **0.70** | **0.71** | **49** |
+
+*Tested on 10,000 sentences. A name only counts if every word and the type are right.*
+
+The gain is about 0.20, with a 95% interval of 0.196 to 0.212, so it is not luck. Some real examples:
+
+| Text | One word at a time | CRF |
+|---|---|---|
+| Bradley Beal | organisation, then person | one person ✓ |
+| Borough of Bedford | place, then person | one place ✓ |
+| Wilson, Eau Claire County, Wisconsin | place, person, place | one place ✓ |
+
+## What the links learned
+
+Nobody told the model which combinations are impossible. It worked them out from examples:
+
+![The learned link scores](results/links.png)
+
+Every box with a black edge is a combination that makes no sense, and every one of them came out negative. The strongest rule of all: do not put *I-ORG* straight after *O* (−3.7).
+
+## How the code works
+
+### 1. Describe each word
+
+[features.py](src/namefinder/features.py) turns each word into simple clues: the word, its neighbours, how it starts and ends, and its **shape**. *Paris* has the shape `Xx`, *NASA* is `X`, and *1990s* is `dx`. That gives 51,887 different clues.
+
+### 2. Add up every possible row of labels, without listing them
+
+To learn, the model needs the probability of the right row of labels, compared with **all** possible rows. With 7 labels and 8 words, there are 5.8 million of them. The forward algorithm adds them all up in one pass, in [crf.py](src/namefinder/crf.py):
+
+```python
+before[:, 0] = start + fit[:, 0]
+for t in range(1, fit.shape[1]):
+    before[:, t] = log_sum(before[:, t - 1, :, None] + follow, axis=1) + fit[:, t]
+```
+
+After each word, it only needs one total per label: "all the ways to get here, ending in this label". A test compares this with listing every row on small examples.
+
+### 3. Learn from the difference
+
+The gradient of a CRF turns out to be simple. For every score: **how often the model expects it, minus how often it is really used**. If the model expects *I-LOC* after *O* too often, that score goes down.
+
+### 4. Find the best row
+
+The Viterbi algorithm does this. I explain it with a picture in [name-that-word-type](https://github.com/bhargav0823aus-rgb/name-that-word-type).
+
+## Where it goes wrong
+
+| Kind of mistake | How many |
+|---|---|
+| Found the name, but with the wrong start or end | 2,009 |
+| Right words, wrong type | 1,738 |
+| Missed the name completely | 297 |
+| Marked something that is not a name | 208 |
+
+- **Knowing where a name ends is hard.** *Cardiff Royal Infirmary, Roath, Cardiff* is a hospital followed by its address. The model swallowed *Roath* into the hospital's name.
+- **It has no knowledge of the world.** It judges from spelling and neighbours, so it cannot know that *Celtic Frost* is a band.
+
+**Sometimes the model is right and the answer key is wrong.** The labels were made automatically from Wikipedia links, not by people. In the test data:
+
+| Text | Answer key says | The model said |
+|---|---|---|
+| Sydney Theatre Company | person | organisation |
+| Kevin Riley | organisation | person |
+| George III | organisation | person |
+
+So the true score is probably a little better than 0.71. How much better, I cannot say without checking the labels by hand. The key also has some odd habits: songs and films are organisations, and butterflies are places.
+
+## Run it
+
+```bash
+pip install -e .[dev]
+python -m pytest                 # needs no data
+python download.py               # 3 MB
+python -m namefinder.evaluate    # about 2 minutes on a laptop CPU
+python -m namefinder.plots
+```
+
+## Limits
+
+- English only, and Wikipedia style only. Many of the "sentences" are titles or lists.
+- Three types of name. Dates, products and events are not separated.
+- One random seed.
+
+## Credits
+
+- Lafferty, McCallum and Pereira, *Conditional Random Fields* (2001)
+- WikiANN: Pan et al., *Cross-lingual Name Tagging and Linking for 282 Languages* (2017), with the splits from Rahimi et al. (2019)

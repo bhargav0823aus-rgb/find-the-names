@@ -1,0 +1,243 @@
+{
+  "sentences": {
+    "train": 20000,
+    "validation": 10000,
+    "test": 10000
+  },
+  "features": 51887,
+  "test": {
+    "every capitalised word is a place": {
+      "all": {
+        "precision": 0.1248,
+        "recall": 0.1894,
+        "f1": 0.1504
+      },
+      "PER": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "ORG": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "LOC": {
+        "precision": 0.1248,
+        "recall": 0.5677,
+        "f1": 0.2046
+      }
+    },
+    "one word at a time": {
+      "all": {
+        "precision": 0.4347,
+        "recall": 0.5895,
+        "f1": 0.5004
+      },
+      "PER": {
+        "precision": 0.5539,
+        "recall": 0.7136,
+        "f1": 0.6237
+      },
+      "ORG": {
+        "precision": 0.2935,
+        "recall": 0.4226,
+        "f1": 0.3464
+      },
+      "LOC": {
+        "precision": 0.4772,
+        "recall": 0.6382,
+        "f1": 0.5461
+      },
+      "impossible_labels": 5062,
+      "validation_f1": 0.5098,
+      "best_round": 5,
+      "train_seconds": 38
+    },
+    "CRF": {
+      "all": {
+        "precision": 0.7117,
+        "recall": 0.6995,
+        "f1": 0.7055
+      },
+      "PER": {
+        "precision": 0.812,
+        "recall": 0.8106,
+        "f1": 0.8113
+      },
+      "ORG": {
+        "precision": 0.6183,
+        "recall": 0.5623,
+        "f1": 0.589
+      },
+      "LOC": {
+        "precision": 0.7007,
+        "recall": 0.7305,
+        "f1": 0.7153
+      },
+      "impossible_labels": 49,
+      "validation_f1": 0.7138,
+      "best_round": 5,
+      "train_seconds": 39
+    }
+  },
+  "impossible_labels_in_truth": 0,
+  "gain_from_links_95ci": [
+    0.196,
+    0.2122
+  ],
+  "follow": [
+    [
+      1.08,
+      0.32,
+      -3.39,
+      0.6,
+      -3.68,
+      0.74,
+      -3.08
+    ],
+    [
+      -1.33,
+      -1.13,
+      1.73,
+      -1.07,
+      -2.61,
+      -0.92,
+      -2.06
+    ],
+    [
+      -0.12,
+      -0.68,
+      1.93,
+      -1.15,
+      -2.29,
+      -0.97,
+      -1.64
+    ],
+    [
+      -0.79,
+      -0.96,
+      -3.02,
+      -1.23,
+      2.42,
+      -0.95,
+      -2.84
+    ],
+    [
+      -0.8,
+      -1.21,
+      -2.74,
+      -1.49,
+      2.51,
+      -1.56,
+      -2.59
+    ],
+    [
+      -0.07,
+      -0.84,
+      -2.43,
+      -1.02,
+      -2.58,
+      -1.2,
+      1.19
+    ],
+    [
+      0.08,
+      -0.88,
+      -1.4,
+      -1.07,
+      -1.74,
+      -1.43,
+      2.74
+    ]
+  ],
+  "start": [
+    0.84,
+    1.06,
+    -2.9,
+    1.05,
+    -3.07,
+    0.5,
+    -2.99
+  ],
+  "strongest_clues": {
+    "B-PER": [
+      "word=trainer",
+      "before=featuring",
+      "word=stanley",
+      "word=defender",
+      "word=rihanna",
+      "start=rih",
+      "word=hercules",
+      "start=vya",
+      "word=madonna",
+      "after=van"
+    ],
+    "I-PER": [
+      "before=jr",
+      "before=sr",
+      "two before=footballer",
+      "before=footballer",
+      "after=jr",
+      "two after=1998",
+      "shape pair after=. .",
+      "after=states",
+      "two before=speaker",
+      "before=fred"
+    ],
+    "B-ORG": [
+      "word=honda",
+      "two before=label",
+      "word=subcommunities",
+      "end=por",
+      "word=aprilia",
+      "start=nou",
+      "word=coldplay",
+      "end=com",
+      "word=president",
+      "before=16px"
+    ],
+    "I-ORG": [
+      "before=inc",
+      "shape pair before=' 'Xx",
+      "before=ltd",
+      "two before=listings",
+      "shape pair after=. '",
+      "before=jr",
+      "before=co",
+      "before=queens",
+      "two before=kremlin",
+      "two after=disambiguation"
+    ],
+    "B-LOC": [
+      "after=located",
+      "word=bangalore",
+      "end=nsk",
+      "two before=light",
+      "shape=Xx-x-Xx",
+      "before=near",
+      "before=represented",
+      "word=peru",
+      "two after=province",
+      "shape pair before=d :"
+    ],
+    "I-LOC": [
+      "two after=$",
+      "shape pair after=x '",
+      "two before=diocese",
+      "two after=''charadrius",
+      "two after=zielona",
+      "after=tokushima",
+      "before=tokushima",
+      "two before=são",
+      "start=obe",
+      "two before=gulf"
+    ]
+  },
+  "kinds_of_mistake": {
+    "missed completely": 297,
+    "right words, wrong type": 1738,
+    "wrong edges": 2009,
+    "not a name": 208
+  }
+}
