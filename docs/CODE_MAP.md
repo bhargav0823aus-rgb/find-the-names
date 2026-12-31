@@ -49,9 +49,9 @@ The conditional random field, with every gradient written out.
 | [`loss_and_gradients()`](../src/namefinder/crf.py#L38) | Measures how wrong the model is and how to improve it | Expected counts minus true counts, for every score | `CRF.step` |
 | [`best_path()`](../src/namefinder/crf.py#L55) | Finds the single best row of labels (Viterbi) | Used after training, to make predictions | `CRF.predict` |
 | [`class CRF`](../src/namefinder/crf.py#L70) | Holds the scores and learns them | Can run with or without links between labels | `train` in evaluate.py |
-| [`.__init__()`](../src/namefinder/crf.py#L73) | Sets all scores to zero | links=False gives the version without the blue lines | runs when you create one |
+| [`.__init__()`](../src/namefinder/crf.py#L73) | Sets the scores for words, links, starts and ends to zero | links=False gives the version without the blue lines | runs when you create one |
 | [`.step()`](../src/namefinder/crf.py#L81) | Learns from one group of sentences | One small improvement, repeated thousands of times | any code that has one |
-| [`.predict()`](../src/namefinder/crf.py#L96) | Labels a group of sentences | Uses best_path | any code that has one |
+| [`.predict()`](../src/namefinder/crf.py#L96) | Scores every label for every word, then finds the best row for each sentence | Used for checking during training and for the final test | any code that has one |
 
 ## evaluate.py
 
@@ -63,7 +63,7 @@ Trains both versions and compares whole names.
 | [`score()`](../src/namefinder/evaluate.py#L28) | Works out precision, recall and F1 for each type | Used for every method | `main`, `train` |
 | [`broken()`](../src/namefinder/evaluate.py#L42) | Counts labels that make no sense, such as I-PER after O | Shows what the links prevent | `main` |
 | [`batches()`](../src/namefinder/evaluate.py#L47) | Groups sentences of the same length | No filler is needed, which keeps the code simple | `predict`, `train` |
-| [`predict()`](../src/namefinder/evaluate.py#L62) | Labels a whole data set | Puts the answers back in their original order | `main`, `train` |
+| [`predict()`](../src/namefinder/evaluate.py#L62) | Labels a whole data set, one group of equal length at a time | Puts the answers back in their original order at the end | `main`, `train` |
 | [`train()`](../src/namefinder/evaluate.py#L70) | Trains one version and keeps its best round | Both versions get exactly the same treatment | `main` |
 | [`capitals()`](../src/namefinder/evaluate.py#L84) | Calls every run of capitalised words a place | The simplest baseline | `main` |
 | [`main()`](../src/namefinder/evaluate.py#L92) | Runs the whole comparison and saves the results | Produces the numbers in the README | you, from the command line |
