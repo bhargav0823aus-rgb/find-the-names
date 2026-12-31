@@ -1,4 +1,4 @@
-# Find the Names
+# Named Entity Recognition Using a CRF
 
 Given *Nelson Mandela visited New York*, which words are names, where does each name start and end, and is it a person, a place or an organisation?
 
@@ -125,7 +125,7 @@ In the small example, the model gives the step from O to PLACE a chance of 66%. 
 
 ### 4. Find the best row
 
-The Viterbi algorithm does this. I explain it with a picture in [name-that-word-type](https://github.com/bhargav0823aus-rgb/name-that-word-type).
+The Viterbi algorithm does this. I explain it with a picture in [part-of-speech-tagging-using-hmm](https://github.com/bhargav0823aus-rgb/part-of-speech-tagging-using-hmm).
 
 ### How the score works
 

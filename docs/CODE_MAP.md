@@ -1,4 +1,4 @@
-# Code map: Find the Names
+# Code map: Named Entity Recognition Using a CRF
 
 Every file, class, method and function in this project: what it does, and why it is there.
 

@@ -1,5 +1,5 @@
 [project]
-name = "find-the-names"
+name = "named-entity-recognition-using-crf"
 version = "0.1.0"
 description = "Finds names of people, places and organisations with a CRF written from scratch in NumPy"
 requires-python = ">=3.10"
